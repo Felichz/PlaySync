@@ -1,5 +1,7 @@
 # PlaySync
 
+[![CI](https://github.com/Felichz/PlaySync/actions/workflows/ci.yml/badge.svg)](https://github.com/Felichz/PlaySync/actions/workflows/ci.yml)
+
 Watch YouTube or a public Google Drive video in sync with people on other devices. Create a room, share a six-character code, and play, pause and seek stay aligned for everyone while you chat.
 
 **[Live demo](https://playsync.medanolabs.com)** · **[Case study](https://felix.medanolabs.com/work/playsync/)** · **Author: [Felix Andersson](https://felix.medanolabs.com/)**
@@ -164,6 +166,8 @@ It checks:
 - that the Drive endpoint answers an invalid file id with a JSON error.
 
 `SMOKE_URL`, `SMOKE_HTTP` and `SMOKE_ROOM` point it at another server or room. It tests the protocol and server, not a real browser player.
+
+`npm test` runs unit tests for the client's pure helpers (position extrapolation, YouTube and Drive link parsing, time formatting) with `node:test`. CI (`.github/workflows/ci.yml`) runs the type-check, the unit tests, the build and the smoke test against a started server on every push and pull request to `main`.
 
 ## Known limitations
 
