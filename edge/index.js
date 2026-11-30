@@ -21,4 +21,12 @@ export default {
     }
     return upstream;
   },
+
+  // The server runs on a free instance that sleeps after 15 idle minutes, and requests that find it asleep
+  // can be answered with a 429 challenge. A request every 10 minutes (the cron in wrangler.jsonc) keeps it up.
+  async scheduled(_event, env) {
+    if (!env.ORIGIN) return;
+    const res = await fetch(new URL('/api/health', env.ORIGIN));
+    if (!res.ok) console.warn(`keep-awake: the server answered ${res.status}`);
+  },
 };

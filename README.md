@@ -6,7 +6,7 @@ Watch YouTube or a public Google Drive video in sync with people on other device
 
 **[Live demo](https://playsync.medanolabs.com)** · **[Case study](https://felix.medanolabs.com/work/playsync/)** · **Author: [Felix Andersson](https://felix.medanolabs.com/)**
 
-> The demo runs on a free Render instance that sleeps when idle, so the first load can take up to a minute.
+> The demo runs on a free Render instance. A scheduled request from the Worker in `edge/` keeps it from sleeping; if it did sleep, the first load can take up to a minute.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/01-room-dark.webp">
@@ -144,7 +144,7 @@ It is a single process, so any host that runs Node and supports WebSockets works
 
 On a VPS: `npm run build && PORT=8080 npm start` behind nginx with TLS.
 
-The public address, playsync.medanolabs.com, is a Cloudflare Worker (`edge/`) that forwards pages, the API and the `/ws` WebSocket to the server running the app. It contains no app code. The server address is the `ORIGIN` secret, so it does not appear in the repo: `npx wrangler secret put ORIGIN -c edge/wrangler.jsonc`, then `npx wrangler deploy -c edge/wrangler.jsonc`.
+The public address, playsync.medanolabs.com, is a Cloudflare Worker (`edge/`) that forwards pages, the API and the `/ws` WebSocket to the server running the app. It contains no app code, and every 10 minutes it requests `/api/health` so the free instance stays awake. The server address is the `ORIGIN` secret, so it does not appear in the repo: `npx wrangler secret put ORIGIN -c edge/wrangler.jsonc`, then `npx wrangler deploy -c edge/wrangler.jsonc`.
 
 Installing the app and the service worker require HTTPS (or `localhost`); Render provides HTTPS by default. To install: Chrome on Android, menu then "Install app"; Safari on iPhone, Share then "Add to Home Screen"; Chrome or Edge on desktop, the install icon in the address bar.
 
